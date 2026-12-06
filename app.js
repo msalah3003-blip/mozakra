@@ -56,7 +56,7 @@
       box.appendChild(bar);
       var scoreBox = el('div', 'score');
       scoreBox.id = 'scoreBox';
-      scoreBox.style.display = 'none';
+      scoreBox.classList.add('hide');
       box.appendChild(scoreBox);
 
       btn.addEventListener('click', function () {
@@ -72,14 +72,14 @@
           else {
             card.classList.add('wrong');
             var rightLab = card.querySelectorAll('label')[q.a];
-            if (rightLab) { rightLab.classList.add('sel'); rightLab.style.borderColor = '#86c99b'; rightLab.style.background = '#eef9f1'; }
+            if (rightLab) { rightLab.classList.add('sel', 'correct'); }
           }
           card.querySelector('.why').classList.add('show');
         });
-        scoreBox.style.display = 'block';
+        scoreBox.classList.remove('hide');
         scoreBox.innerHTML = 'نتيجتك: <b>' + score + ' من ' + questions.length + '</b>' +
           (unanswered ? ' · ' + (unanswered === 1 ? 'سؤال واحد من غير إجابة، واتحسب غلط.' : unanswered === 2 ? 'سؤالين من غير إجابة، واتحسبوا غلط.' : unanswered + ' أسئلة من غير إجابة، واتحسبوا غلط.') : '') +
-          '<br><span style="font-size:15px">الأسئلة اللي بالأحمر، اقرأ تحتها ليه الإجابة الصح كده، وبعدين اضغط «أعد المحاولة».</span>';
+          '<br><span class="hint">الأسئلة اللي بالأحمر، اقرأ تحتها ليه الإجابة الصح كده، وبعدين اضغط «أعد المحاولة».</span>';
         store(id, score);
         btn.textContent = 'أعد المحاولة';
         btn.onclick = function () {
