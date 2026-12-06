@@ -122,3 +122,4 @@ th{background:#f1f2ee;font-weight:700}
 pre.code{background:#0f172a;color:#e6edf7;border-radius:12px;padding:14px 16px;overflow-x:auto;direction:ltr;text-align:left;font-size:14.5px;line-height:1.7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 pre.code .cm{color:#94a3b8}
 code{background:#eef1f6;border-radius:6px;padding:1px 6px;font-size:.95em;direction:ltr;display:inline-block}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
