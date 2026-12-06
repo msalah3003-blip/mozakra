@@ -1,4 +1,4 @@
-/* مذاكرة — محرك الاختبارات */
+/* مذاكرة · محرك الاختبارات */
 (function () {
   function el(tag, cls, html) {
     var e = document.createElement(tag);
@@ -78,7 +78,7 @@
         });
         scoreBox.style.display = 'block';
         scoreBox.innerHTML = 'نتيجتك: <b>' + score + ' من ' + questions.length + '</b>' +
-          (unanswered ? ' — فيه ' + unanswered + ' سؤال مفيش عليه إجابة، اتقرأ كغلط.' : '') +
+          (unanswered ? ' · ' + (unanswered === 1 ? 'سؤال واحد من غير إجابة، واتحسب غلط.' : unanswered === 2 ? 'سؤالين من غير إجابة، واتحسبوا غلط.' : unanswered + ' أسئلة من غير إجابة، واتحسبوا غلط.') : '') +
           '<br><span style="font-size:15px">الأسئلة اللي بالأحمر، اقرأ تحتها ليه الإجابة الصح كده، وبعدين اضغط «أعد المحاولة».</span>';
         store(id, score);
         btn.textContent = 'أعد المحاولة';
