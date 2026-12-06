@@ -123,3 +123,10 @@ pre.code{background:#0f172a;color:#e6edf7;border-radius:12px;padding:14px 16px;o
 pre.code .cm{color:#94a3b8}
 code{background:#eef1f6;border-radius:6px;padding:1px 6px;font-size:.95em;direction:ltr;display:inline-block}
 .m{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.lead.small{font-size:16px}
+.lead.tight{margin-bottom:10px}
+.source.mt{margin-top:18px}
+.next .to-left{text-align:left}
+.score .hint{font-size:15px}
+.hide{display:none}
+.q label.sel.correct{border-color:#86c99b;background:#eef9f1}
