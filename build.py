@@ -51,23 +51,38 @@ FOOT = """
 
 
 
-MATH_RE = re.compile(r'(?<![\w\u0600-\u06FF])([0-9A-Za-z\u0633][0-9A-Za-z\u0633\s=+\-\u2212\u00d7\u00f7/()\u00b2\u00b3.:%]*[0-9A-Za-z\u0633)])')
+TOKEN = r"(?:\d+(?:[.,]\d+)?[\u00b2\u00b3\u2070-\u2079]*[A-Za-z]?|[A-Za-z]\d*)"
+OP = r"(?:÷|×|=|\+|−|-|/)"
+RUN = re.compile(r"(?:(?<![\u0621-\u064A\w])|(?<=\sو))(" + TOKEN + r"(?:(?:\s*" + OP + r"\s*|:)" + TOKEN + r")+)(?![\u0621-\u064A\w])")
 
-def wrapmath(html):
-    """يعزل التعبيرات الرياضية باتجاه LTR عشان الأقواس والإشارات تظهر صح في نص عربي."""
-    def rep(m):
-        t = m.group(1)
-        if not re.search(r'[=+\u00d7\u00f7/()\u2212-]', t):
-            return t
-        if not re.search(r'[0-9\u0633]', t):
-            return t
-        lead = t[:len(t) - len(t.lstrip())]
-        trail = t[len(t.rstrip()):]
-        core = t.strip()
-        if not core:
-            return t
-        return lead + '<span class="m">' + core + '</span>' + trail
-    return MATH_RE.sub(rep, html)
+def _bidi_text(t):
+    def wrap(m):
+        run = m.group(1)
+        if not re.search(r"\d|[A-Za-z]", run):
+            return run
+        return '<bdi dir="ltr">' + run + "</bdi>"
+    return RUN.sub(wrap, t)
+
+PROTECTED = re.compile(r"(<pre\b[^>]*>.*?</pre>|<code\b[^>]*>.*?</code>)", re.S)
+
+def bidi(s):
+    """Isolate LTR arithmetic runs so RTL prose cannot reverse their order.
+
+    pre/code blocks keep their own LTR direction and are passed through untouched;
+    the prose around them is still isolated, so a run sitting next to a code block
+    does not lose its isolation.
+    """
+    if not isinstance(s, str):
+        return s
+    out = []
+    for part in PROTECTED.split(s):
+        if PROTECTED.fullmatch(part):
+            out.append(part)
+            continue
+        for chunk in re.split(r"(<[^>]+>)", part):
+            out.append(chunk if chunk.startswith("<") else _bidi_text(chunk))
+    return "".join(out)
+
 
 def render(lesson, prev_l, next_l):
     slug = lesson["slug"]
@@ -80,33 +95,33 @@ def render(lesson, prev_l, next_l):
     parts.append('<p class="crumbs"><a href="/mozakra/">مذاكرة</a> / <a href="/mozakra/all.html">كل الدروس</a> / %s</p>' % lesson["subject"])
     parts.append('<h1>%s <span class="level %s">%s</span></h1>' % (lesson["title"], lesson["level"], lesson["level_ar"]))
     parts.append('<div class="meta-row"><span>%s</span><span>%s</span><span>5 أسئلة</span></div>' % (lesson["subject"], lesson["minutes"]))
-    parts.append('<div class="goal"><b>هدف الدرس</b>%s</div>' % wrapmath(lesson["goal"]))
+    parts.append('<div class="goal"><b>هدف الدرس</b>%s</div>' % bidi(lesson["goal"]))
     for i, p in enumerate(lesson["body"]):
-        parts.append(wrapmath(p))
+        parts.append(bidi(p))
         if i == lesson["ex_after"]:
             ex = lesson["example"]
-            ex_html = ['<div class="ex"><b>%s</b>' % wrapmath(ex["title"])]
+            ex_html = ['<div class="ex"><b>%s</b>' % bidi(ex["title"])]
             for s in ex["steps"]:
-                ex_html.append('<div class="step">%s</div>' % wrapmath(s))
-            ex_html.append('<div class="res">%s</div></div>' % wrapmath(ex["res"]))
+                ex_html.append('<div class="step">%s</div>' % bidi(s))
+            ex_html.append('<div class="res">%s</div></div>' % bidi(ex["res"]))
             parts.append("".join(ex_html))
     parts.append('<h2>اختبر نفسك</h2>')
-    parts.append('<p class="lead" style="font-size:16px">خمسة أسئلة على الدرس. اختار إجابة لكل سؤال، وبعدين اضغط «صحّح إجاباتي». التصحيح بيقولك الإجابة الصح وليه.</p>')
+    parts.append('<p class="lead small">خمسة أسئلة على الدرس. اختار إجابة لكل سؤال، وبعدين اضغط «صحّح إجاباتي». التصحيح بيقولك الإجابة الصح وليه.</p>')
     parts.append('<div id="quiz"></div>')
     parts.append('<h2>خلاصة الدرس</h2>')
-    parts.append('<div class="summary"><ol>%s</ol></div>' % "".join("<li>%s</li>" % s for s in lesson["summary"]))
+    parts.append('<div class="summary"><ol>%s</ol></div>' % "".join("<li>%s</li>" % bidi(s) for s in lesson["summary"]))
     src = lesson["source"]
-    parts.append('<div class="source" style="margin-top:18px"><strong>المصدر:</strong> <a href="%s" rel="noopener" target="_blank">%s</a> · %s. اتقرا وتأكدنا منه في %s.</div>' % (src["url"], src["name"], src["note"], src["date"]))
+    parts.append('<div class="source mt"><strong>المصدر:</strong> <a href="%s" rel="noopener" target="_blank">%s</a> · %s. اتقرا وتأكدنا منه في %s.</div>' % (src["url"], src["name"], src["note"], src["date"]))
     nav = ['<div class="next">']
     nav.append('<div>%s</div>' % ('<span>الدرس اللي قبله</span><br><a href="/mozakra/%s.html">%s</a>' % (prev_l["slug"], prev_l["title"]) if prev_l else '<span>ده أول درس في المنهج</span>'))
-    nav.append('<div style="text-align:left">%s</div>' % ('<span>الدرس اللي بعده</span><br><a href="/mozakra/%s.html">%s ←</a>' % (next_l["slug"], next_l["title"]) if next_l else '<span>ده آخر درس في المنهج</span><br><a href="/mozakra/curriculum.html">ارجع للمنهج ←</a>'))
+    nav.append('<div class="to-left">%s</div>' % ('<span>الدرس اللي بعده</span><br><a href="/mozakra/%s.html">%s ←</a>' % (next_l["slug"], next_l["title"]) if next_l else '<span>ده آخر درس في المنهج</span><br><a href="/mozakra/curriculum.html">ارجع للمنهج ←</a>'))
     nav.append('</div>')
     parts.append("".join(nav))
     parts.append('<p class="meta">آخر تحديث للدرس: %s.</p>' % UPDATED)
     parts.append('</div></main>')
     parts.append(FOOT)
-    parts.append('<script src="/mozakra/app.js"></script>')
-    payload = {"id": slug, "questions": [{"q": wrapmath(q["q"]), "opts": [wrapmath(o) for o in q["opts"]], "a": q["a"], "why": wrapmath(q["why"])} for q in lesson["questions"]]}
+    parts.append('<script src="/mozakra/app.js?v=3"></script>')
+    payload = {"id": slug, "questions": [{"q": bidi(q["q"]), "opts": [bidi(o) for o in q["opts"]], "a": q["a"], "why": bidi(q["why"])} for q in lesson["questions"]]}
     parts.append('<script>window.Quiz(%s);</script>' % json.dumps(payload, ensure_ascii=False))
     return "\n".join(parts)
 
