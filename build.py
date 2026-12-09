@@ -159,7 +159,7 @@ def render(lesson, prev_l, next_l):
     nav.append('<div class="to-left">%s</div>' % ('<span>الدرس اللي بعده</span><br><a href="/mozakra/%s.html">%s ←</a>' % (next_l["slug"], next_l["title"]) if next_l else '<span>ده آخر درس في المنهج</span><br><a href="/mozakra/curriculum.html">ارجع للمنهج ←</a>'))
     nav.append('</div>')
     parts.append("".join(nav))
-    parts.append('<p class="meta">آخر تحديث للدرس: %s.</p>' % UPDATED)
+    parts.append('<p class="meta">آخر تحديث للدرس: %s.</p>' % (lesson.get('updated') or UPDATED))
     parts.append('</div></main>')
     parts.append(FOOT)
     parts.append('<script src="/mozakra/app.js?v=4"></script>')

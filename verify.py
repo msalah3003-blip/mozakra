@@ -134,10 +134,22 @@ def v_python(L):
     ok(q[3]["opts"][q[3]["a"]] == "8" and 2 ** 3 == 8 and 2 * 3 == 6, "python س4", "2**3 = 8 (و2*3 = 6)")
     ok(q[4]["opts"][q[4]["a"]] == "NameError" and "NameError" in body, "python س5", "استخدام اسم غير معرّف = NameError")
 
+def v_mean_median_mode(L):
+    q = L["questions"]
+    ages = [3,4,8,8,10,11,12,13,14,15,15,16,16,17,17,18,21,22,22,24,24,25,26,26,27,27,29,29,31,32,33,33,34,34,35,37,40,44,44,47]
+    ok(len(ages) == 40 and sum(ages) == 943 and round(sum(ages)/len(ages), 1) == 23.6, "mean س0 المثال", "المجموع 943 على 40 = 23.575 ≈ 23.6")
+    ok(sorted(ages)[19] == 24 and sorted(ages)[20] == 24, "mean س0 الوسيط", "القيمة 20 و21 الاتنين 24، فالوسيط 24")
+    mean50 = (5_000_000 + 49 * 30_000) / 50
+    ok(mean50 == 129400 and q[0]["opts"][q[0]["a"]] == "129,400 دولار", "mean س1", "6,470,000 ÷ 50 = 129,400")
+    ok(q[1]["opts"][q[1]["a"]] == "30,000 دولار", "mean س2", "49 قيمة من 50 = 30,000، فالقيمة اللي في النص 30,000")
+    ok((40 + 1) / 2 == 20.5 and q[2]["opts"][q[2]["a"]] == "20.5", "mean س3", "(40+1)÷2 = 20.5")
+    ok(q[3]["opts"][q[3]["a"]] == "72" and "72" in q[3]["q"], "mean س4", "72 هي الأعلى تكرارًا (خمس مرات)")
+    ok(q[4]["opts"][q[4]["a"]] == "المتوسط", "mean س5", "المتوسط بيجمع كل القيم فبيتأثر بالشاذة")
+
 CHECKS = {"primes": v_primes, "ratio": v_ratio, "cell": v_cell,
           "digestion": v_digestion, "circulation": v_circulation, "light": v_light,
           "density": v_density, "equations": v_equations, "circuits": v_circuits,
-          "python": v_python}
+          "python": v_python, "mean-median-mode": v_mean_median_mode}
 
 for L in LESSONS:
     fn = CHECKS.get(L["slug"])
