@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introduction to Python · مذاكرة · One World</title>
+<meta name="description" content="A first Python program, variables and their types, division and exponent operations, conditionals, loops, and how to read a common error message.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/mozakra/en/python.html">
+<meta property="og:title" content="Introduction to Python · مذاكرة · One World">
+<meta property="og:description" content="A first Python program, variables and their types, division and exponent operations, conditionals, loops, and how to read a common error message.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='45' font-size='32' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D9%85%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/mozakra/style.css">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/mozakra/python.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/mozakra/en/python.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/mozakra/python.html">
+</head>
+<body>
+<nav class="ow-lang" aria-label="Language" dir="ltr" style="padding:10px 16px;font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;border-bottom:1px solid #dbe4e8"><a href="https://msalah3003-blip.github.io/mozakra/python.html?lang=ar" hreflang="ar" lang="ar">العربية</a> · <span class="ow-lang-on" aria-current="true" style="font-weight:700">English</span></nav>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/mozakra/">مذاكرة</a>
+  <nav class="main">
+    <a href="/mozakra/all.html">All lessons</a>
+    <a href="/mozakra/curriculum.html">Curriculum</a>
+    <a href="/mozakra/about.html">About the site</a>
+    <a href="/mozakra/contact.html">Contact</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+<p class="crumbs"><a href="/mozakra/">مذاكرة</a> / <a href="/mozakra/all.html">All lessons</a> / Computing</p>
+<h1>Introduction to Python <span class="level secondary">Secondary</span></h1>
+<div class="meta-row"><span>Computing</span><span>20 minutes</span><span>5 questions</span></div>
+<div class="goal"><b>Lesson goal</b>Write a small program with a variable, a conditional and a loop, and learn to read a Python error message and find the cause.</div>
+<p>Python is a language that runs line by line, and it does not need you to declare variable types. The first program in any language is printing, and in Python it is one line: <code>print("Hello")</code>. The quotation marks surround the text, and print is a function that prints whatever is inside it.</p>
+<p>A variable is a name we put a value into with an equals sign: <code>x = 5</code>. The = sign here means assignment, not comparison. The basic types: <code>int</code> for whole numbers, and<code>float</code> for decimal numbers, and<code>str</code> for text. Division in Python has three forms: <code>/</code> always returns a decimal number, so <code>8/5 = 1.6</code>, and<code>//</code> drops the fraction, so <code>17//3 = 5</code>, and<code>%</code> returns the remainder, so <code>17%3 = 2</code>. The exponent takes two asterisks: <code>2**7 = 128</code>.</p>
+<div class="ex"><b>Worked example: the sum of the numbers from 1 to 5</b><div class="step"><pre class="code">total = 0
+for n in range(1, 6):
+    total = total + n
+print(total)</pre></div><div class="step">range(1, 6) gives the numbers 1, 2, 3, 4 and 5 (the end value 6 is not included).</div><div class="step">Each pass adds n to total, and the indentation before that line is what puts it inside the loop.</div><div class="step">The printed result: 15.</div><div class="res"><bdi dir="ltr">1 + 2 + 3 + 4 + 5 = 15</bdi>. If you remove the indentation you get an IndentationError, or the wrong sum.</div></div>
+<p>Conditionals run on if, elif and else, and indentation, not brackets, is what marks the body of the condition. If you forget the indentation, Python rejects the code. Same story in the loop: <code>while</code> repeats as long as the condition is true, and<code>for</code> repeats over a set of values.</p>
+<p>When an error comes up, read the last line first: it holds the type of error, and before it the file name and the line number. If you use a variable you never defined you get NameError, and if a bracket is missing you get SyntaxError. Reading the error message is a skill, and a program going wrong is not a fault; the fault is not knowing why.</p>
+<h2>Test yourself</h2>
+<p class="lead small">Five questions on the lesson. Pick one answer for each question, then press "Check my answers". The check tells you the right answer and why.</p>
+<div id="quiz"></div>
+<h2>Lesson summary</h2>
+<div class="summary"><ol><li>A variable is defined with the = sign, and / gives a decimal, // a whole number, and % the remainder.</li><li>Indentation is what marks the body of a condition and of a loop in Python.</li><li>Read the last line of the error message: the type of error and the line number.</li></ol></div>
+<div class="source mt"><strong>Source:</strong> <a href="https://docs.python.org/3/tutorial/introduction.html" rel="noopener" target="_blank">Python 3 Documentation · 3. An Informal Introduction to Python</a> · Numbers, division and exponents, assigning variables, strings, conditionals, loops and indentation. Read and checked on 6 December 2026.</div>
+<div class="next"><div><span>Previous lesson</span><br><a href="/mozakra/circuits.html">Electrical circuits</a></div><div class="to-left"><span>This is the last lesson in the curriculum</span><br><a href="/mozakra/curriculum.html">Back to the curriculum →</a></div></div>
+<p class="meta">Last updated for this lesson: 6 December 2026.</p>
+</div></main>
+
+<footer class="site"><div class="wrap wide">
+  <span>مذاكرة · Short lessons, each ending with a quiz.</span>
+  <a href="/mozakra/all.html">All lessons</a>
+  <a href="/mozakra/about.html">About the site</a>
+  <a href="/mozakra/privacy.html">Privacy</a><a href="/mozakra/disclaimer.html">Notice</a>
+  <a href="/mozakra/contact.html">Contact</a>
+  <span class="spacer">Last updated: 6 December 2026</span>
+</div></footer>
+<div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">
+<div style="font-weight:700;font-size:17px">عالم واحد</div>
+<div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
+<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">All sites</a> <a href="https://msalah3003-blip.github.io/about/">About us</a> <a href="https://msalah3003-blip.github.io/#channels">Channels</a> <a href="https://msalah3003-blip.github.io/#blogs">Blogs</a></div>
+<div style="margin-top:8px;font-size:13px;opacity:.6">Sites and channels that explain science, history, stories, language and technology simply, with a source for every figure.</div>
+</div>
+<script src="https://msalah3003-blip.github.io/i18n.js?v=7443d7a2" defer></script>
+</body>
+</html>
+
+<script src="/mozakra/app.js?v=4"></script>
+<script>window.Quiz({"id": "python", "questions": [{"q": "The result of 17 // 3 in Python:", "opts": ["5", "5.66", "2", "6"], "a": 0, "why": "// is division that drops the fraction: 17 // <bdi dir=\"ltr\">3 = 5</bdi>. And <bdi dir=\"ltr\">17 / 3 = 5.666</bdi>... and 17 % <bdi dir=\"ltr\">3 = 2</bdi>."}, {"q": "The result of 17 % 3:", "opts": ["2", "5", "5.67", "0"], "a": 0, "why": "The % sign returns the remainder of the division: <bdi dir=\"ltr\">17 = 3 × 5 + 2</bdi>, so the remainder is 2."}, {"q": "How do you define a variable named x with the value 5?", "opts": ["<bdi dir=\"ltr\">x = 5</bdi>", "<bdi dir=\"ltr\">5 = x</bdi>", "let <bdi dir=\"ltr\">x = 5</bdi>", "x == 5"], "a": 0, "why": "The = sign in Python is assignment, with the name on the left and the value on the right. == is for comparison."}, {"q": "The result of 2 ** 3:", "opts": ["8", "6", "9", "5"], "a": 0, "why": "** is exponent, so 2 ** <bdi dir=\"ltr\">3 = 8</bdi>. Whereas 2 * <bdi dir=\"ltr\">3 = 6</bdi>."}, {"q": "If you use a variable you never defined, Python raises:", "opts": ["NameError", "SyntaxError", "ValueError", "ImportError"], "a": 0, "why": "Using a name that was never defined gives NameError. SyntaxError comes from a mistake in the shape of the code, like a missing bracket."}]});</script>
