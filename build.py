@@ -162,7 +162,7 @@ def render(lesson, prev_l, next_l):
     parts.append('<p class="meta">آخر تحديث للدرس: %s.</p>' % UPDATED)
     parts.append('</div></main>')
     parts.append(FOOT)
-    parts.append('<script src="/mozakra/app.js?v=3"></script>')
+    parts.append('<script src="/mozakra/app.js?v=4"></script>')
     if script:
         parts.append(script)
     payload = {"id": slug, "questions": [{"q": bidi(q["q"]), "opts": [bidi(o) for o in q["opts"]], "a": q["a"], "why": bidi(q["why"])} for q in lesson["questions"]]}
