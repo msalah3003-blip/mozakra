@@ -7,14 +7,47 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://msalah3003-blip.github.io/mozakra/"
 UPDATED = "6 ديسمبر 2026"
 
+# بصمة i18n.js في مستودع الصفحات؛ تتغير لما يتغير الملف نفسه
+I18N_SRC = "https://msalah3003-blip.github.io/i18n.js?v=7443d7a2"
+# شريط اللغة: نفس العلامة اللي بيكتبها مولّد الترجمة، عشان البناء يعيد إنتاجها
+LANG_BAR = (
+    '<nav class="ow-lang" aria-label="Language" dir="rtl" style="padding:10px 16px;'
+    'font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;'
+    'border-bottom:1px solid #dbe4e8"><span class="ow-lang-on" aria-current="true" '
+    'style="font-weight:700">العربية</span> · '
+    '<a href="%s?lang=en" hreflang="en" lang="en">English</a></nav>'
+)
+
+
+def lang_layer(slug):
+    """طبقة اللغة لدرس واحد: canonical دايماً، وhreflang وشريط وسكربت لو فيه نسخة إنجليزية.
+
+    وجود النسخة بيتعرّف من en/<slug>.html في المستودع، فالبناء يعيد إنتاج الطبقة
+    نفسها بدل ما يمسحها أول ما حد يعيد توليد الدروس.
+    """
+    ar = SITE + slug + ".html"
+    en = SITE + "en/" + slug + ".html"
+    has_en = os.path.exists(os.path.join(HERE, "en", slug + ".html"))
+    head = ""
+    if has_en:
+        head = (
+            '<link rel="alternate" hreflang="ar" href="%s">\n'
+            '<link rel="alternate" hreflang="en" href="%s">\n'
+            '<link rel="alternate" hreflang="x-default" href="%s">\n' % (ar, en, ar)
+        )
+    bar = (LANG_BAR % en) if has_en else ""
+    script = ('<script src="%s" defer></script>' % I18N_SRC) if has_en else ""
+    return head, bar, script
+
+
 HEAD = """<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · مذاكرة</title>
+<title>{title} · مذاكرة · عالم واحد</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{canonical}">
+<link rel="canonical" href="{canonical}">{lang_head}
 <meta property="og:title" content="{title} · مذاكرة">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="article">
@@ -25,7 +58,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/mozakra/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap wide">
+{bar}<header class="top"><div class="wrap wide">
   <a class="brand" href="/mozakra/">مذاكرة</a>
   <nav class="main">
     <a href="/mozakra/all.html">كل الدروس</a>
@@ -41,10 +74,16 @@ FOOT = """
   <span>مذاكرة · دروس قصيرة وآخرها اختبار.</span>
   <a href="/mozakra/all.html">كل الدروس</a>
   <a href="/mozakra/about.html">عن الموقع</a>
-  <a href="/mozakra/privacy.html">الخصوصية</a>
+  <a href="/mozakra/privacy.html">الخصوصية</a><a href="/mozakra/disclaimer.html">تنبيه</a>
   <a href="/mozakra/contact.html">تواصل</a>
   <span class="spacer">آخر تحديث: %s</span>
 </div></footer>
+<div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">
+<div style="font-weight:700;font-size:17px">عالم واحد</div>
+<div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
+<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">كل المواقع</a> · <a href="https://msalah3003-blip.github.io/about/">من نحن</a> · <a href="https://msalah3003-blip.github.io/#channels">القنوات</a> · <a href="https://msalah3003-blip.github.io/#blogs">المدونات</a></div>
+<div style="margin-top:8px;font-size:13px;opacity:.6">مواقع وقنوات تشرح العلوم والتاريخ والقصص واللغة والتقنية ببساطة، وكل رقم فيه مصدره.</div>
+</div>
 </body>
 </html>
 """ % UPDATED
@@ -87,10 +126,13 @@ def bidi(s):
 def render(lesson, prev_l, next_l):
     slug = lesson["slug"]
     parts = []
+    lang_head, bar, script = lang_layer(slug)
     parts.append(HEAD.format(
         title=lesson["title"],
         desc=lesson["desc"],
-        canonical=SITE + slug + ".html"))
+        canonical=SITE + slug + ".html",
+        lang_head=lang_head,
+        bar=bar))
     parts.append('<main><div class="wrap">')
     parts.append('<p class="crumbs"><a href="/mozakra/">مذاكرة</a> / <a href="/mozakra/all.html">كل الدروس</a> / %s</p>' % lesson["subject"])
     parts.append('<h1>%s <span class="level %s">%s</span></h1>' % (lesson["title"], lesson["level"], lesson["level_ar"]))
@@ -121,13 +163,16 @@ def render(lesson, prev_l, next_l):
     parts.append('</div></main>')
     parts.append(FOOT)
     parts.append('<script src="/mozakra/app.js?v=3"></script>')
+    if script:
+        parts.append(script)
     payload = {"id": slug, "questions": [{"q": bidi(q["q"]), "opts": [bidi(o) for o in q["opts"]], "a": q["a"], "why": bidi(q["why"])} for q in lesson["questions"]]}
     parts.append('<script>window.Quiz(%s);</script>' % json.dumps(payload, ensure_ascii=False))
-    return "\n".join(parts)
+    return "\n".join(parts) + "\n"
 
 
 def main():
     L = sorted(LESSONS, key=lambda x: x["order"])
+    bad = []
     for i, les in enumerate(L):
         prev_l = L[i - 1] if i > 0 else None
         next_l = L[i + 1] if i < len(L) - 1 else None
@@ -135,6 +180,19 @@ def main():
         with open(os.path.join(HERE, les["slug"] + ".html"), "w", encoding="utf-8") as f:
             f.write(html)
         print("wrote", les["slug"] + ".html", len(html.encode()), "bytes")
+        # حارس: درس من غير canonical، أو فيه نسخة إنجليزية من غير شريط/سكربت، يوقف البناء
+        if 'rel="canonical"' not in html:
+            bad.append(les["slug"] + ": canonical")
+        if os.path.exists(os.path.join(HERE, "en", les["slug"] + ".html")):
+            for token, label in (('class="ow-lang"', "ow-lang bar"),
+                                 ('hreflang="x-default"', "hreflang"),
+                                 ("i18n.js", "i18n.js script")):
+                if token not in html:
+                    bad.append("%s: %s" % (les["slug"], label))
+    if bad:
+        raise SystemExit("lang layer missing -> " + "; ".join(bad))
+    mirrors = [x["slug"] for x in L if os.path.exists(os.path.join(HERE, "en", x["slug"] + ".html"))]
+    print("lang layer ok:", len(L), "lessons with canonical,", len(mirrors), "with English mirror")
 
 
 if __name__ == "__main__":
