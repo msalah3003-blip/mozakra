@@ -1,5 +1,25 @@
-/* مذاكرة · محرك الاختبارات */
+/* مذاكرة · محرك الاختبارات — bilingual: Arabic by default, English when <html lang> is not ar */
 (function () {
+  var AR = {
+    prev: function (p, n) { return 'نتيجتك آخر مرة في المتصفح ده: ' + p + ' من ' + n + '. النتيجة محفوظة عندك بس، مش عندنا.'; },
+    why: 'ليه:',
+    check: 'صحّح إجاباتي',
+    score: function (s, n) { return 'نتيجتك: <b>' + s + ' من ' + n + '</b>'; },
+    unanswered: function (k) { return ' · ' + (k === 1 ? 'سؤال واحد من غير إجابة، واتحسب غلط.' : k === 2 ? 'سؤالين من غير إجابة، واتحسبوا غلط.' : k + ' أسئلة من غير إجابة، واتحسبوا غلط.'); },
+    hint: 'الأسئلة اللي بالأحمر، اقرأ تحتها ليه الإجابة الصح كده، وبعدين اضغط «أعد المحاولة».',
+    again: 'أعد المحاولة'
+  };
+  var EN = {
+    prev: function (p, n) { return 'Your last score in this browser: ' + p + ' of ' + n + '. The score is saved on your device only, not with us.'; },
+    why: 'Why:',
+    check: 'Check my answers',
+    score: function (s, n) { return 'Your score: <b>' + s + ' of ' + n + '</b>'; },
+    unanswered: function (k) { return ' · ' + (k === 1 ? '1 question left unanswered, counted wrong.' : k + ' questions left unanswered, counted wrong.'); },
+    hint: 'For the questions in red, read underneath why that is the right answer, then press "Try again".',
+    again: 'Try again'
+  };
+  var L = ((document.documentElement.lang || 'ar').slice(0, 2) === 'ar') ? AR : EN;
+
   function el(tag, cls, html) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -32,7 +52,7 @@
       box.innerHTML = '';
       var prev = store(id);
       if (prev) {
-        box.appendChild(el('p', 'meta', 'نتيجتك آخر مرة في المتصفح ده: ' + prev + ' من ' + questions.length + '. النتيجة محفوظة عندك بس، مش عندنا.'));
+        box.appendChild(el('p', 'meta', L.prev(prev, questions.length)));
       }
       order.forEach(function (qi, pos) {
         var q = questions[qi];
@@ -46,11 +66,11 @@
           opts.appendChild(lab);
         });
         card.appendChild(opts);
-        card.appendChild(el('div', 'why', '<strong>ليه:</strong> ' + q.why));
+        card.appendChild(el('div', 'why', '<strong>' + L.why + '</strong> ' + q.why));
         box.appendChild(card);
       });
       var bar = el('div', 'actions');
-      var btn = el('button', null, 'صحّح إجاباتي');
+      var btn = el('button', null, L.check);
       btn.type = 'button';
       bar.appendChild(btn);
       box.appendChild(bar);
@@ -77,11 +97,11 @@
           card.querySelector('.why').classList.add('show');
         });
         scoreBox.classList.remove('hide');
-        scoreBox.innerHTML = 'نتيجتك: <b>' + score + ' من ' + questions.length + '</b>' +
-          (unanswered ? ' · ' + (unanswered === 1 ? 'سؤال واحد من غير إجابة، واتحسب غلط.' : unanswered === 2 ? 'سؤالين من غير إجابة، واتحسبوا غلط.' : unanswered + ' أسئلة من غير إجابة، واتحسبوا غلط.') : '') +
-          '<br><span class="hint">الأسئلة اللي بالأحمر، اقرأ تحتها ليه الإجابة الصح كده، وبعدين اضغط «أعد المحاولة».</span>';
+        scoreBox.innerHTML = L.score(score, questions.length) +
+          (unanswered ? L.unanswered(unanswered) : '') +
+          '<br><span class="hint">' + L.hint + '</span>';
         store(id, score);
-        btn.textContent = 'أعد المحاولة';
+        btn.textContent = L.again;
         btn.onclick = function () {
           order = shuffle(questions.map(function (_, i) { return i; }));
           render();
