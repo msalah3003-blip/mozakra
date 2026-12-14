@@ -1,31 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://msalah3003-blip.github.io/mozakra/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/about.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/all.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/cell.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/circuits.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/circulation.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/contact.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/curriculum.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/density.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/digestion.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/disclaimer.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/equations.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/light.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/primes.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/privacy.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/python.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/mean-median-mode.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/ratio.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/physics-review.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/arabic-review.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/physics-motion.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/physics-energy.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/physics-heat.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/physics-optics.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/physics-circuits.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/arabic-rhetoric.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/history-review.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://msalah3003-blip.github.io/mozakra/fractions.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/about.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/all.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/cell.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/circuits.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/circulation.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/contact.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/curriculum.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/density.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/digestion.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/disclaimer.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/equations.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/light.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/primes.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/privacy.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/python.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/mean-median-mode.html</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/ratio.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/physics-review.html</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/arabic-review.html</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/physics-motion.html</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/physics-energy.html</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/physics-heat.html</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/physics-optics.html</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/physics-circuits.html</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/arabic-rhetoric.html</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/history-review.html</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://msalah3003-blip.github.io/mozakra/fractions.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/about.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/all.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/cell.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/circuits.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/circulation.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/contact.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/curriculum.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/density.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/digestion.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/disclaimer.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/equations.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/light.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/primes.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/privacy.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/python.html</loc></url>
+  <url><loc>https://msalah3003-blip.github.io/mozakra/en/ratio.html</loc></url>
 </urlset>
