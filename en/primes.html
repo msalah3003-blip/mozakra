@@ -54,6 +54,36 @@
 <p class="lead small">Five questions on the lesson. Pick one answer for each question, then press "Check my answers". The check tells you the right answer and why.</p>
 <div id="quiz"></div>
 <h2>Lesson summary</h2>
+
+<h2>Why primes are the bricks every number breaks into</h2>
+<p>The name "prime" is about being irreducible, not about being difficult. <a href="https://mathworld.wolfram.com/FundamentalTheoremofArithmetic.html" rel="noopener" target="_blank">The fundamental theorem of arithmetic, explained in Wolfram MathWorld</a>, states that every positive integer greater than 1 has a unique prime factorisation, regardless of the order of the factors. The word unique is the whole point: no number has two different factorisations, and that is what makes primes the foundation of arithmetic.</p>
+<p><a href="https://mathworld.wolfram.com/PrimeNumber.html" rel="noopener" target="_blank">The definition of a prime number</a> is simple: an integer greater than 1 whose only divisors are 1 and itself. Excluding 1 is not a technicality, it is what preserves uniqueness. If 1 counted as prime, every factorisation could include any number of 1s, and the uniqueness claim would collapse.</p>
+<p><a href="https://encyclopediaofmath.org/wiki/Distribution_of_prime_numbers" rel="noopener" target="_blank">The entry on the distribution of prime numbers in the Encyclopedia of Mathematics</a> takes the next question: primes get rarer as numbers grow, but they never run out. Describing that density is a whole branch of number theory.</p>
+
+<h2>Checking whether a number is prime, by hand</h2>
+<p>Divide by every prime up to the square root of the number. If none divides evenly, the number is prime. Why the square root? Because any composite number must have a factor at or below its square root, so if you have found nothing by then, there is nothing larger to find.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Prime_numbers/" rel="noopener" target="_blank">The history of prime numbers in the MacTutor archive at the University of St Andrews</a> goes back to Euclid's proof that there are infinitely many primes: assume a finite list, multiply them all and add one, and the result is either prime or divisible by a prime not on the list. The proof is over 2,000 years old and is still taught unchanged.</p>
+<p><a href="https://www.southampton.ac.uk/%7Ewright/1001/chapter-primes.html" rel="noopener" target="_blank">University of Southampton number theory notes</a> set out the same arguments in the order that helps a student: existence of a factorisation first, uniqueness second, distribution third.</p>
+<div class="ex"><b>Our calculation:</b>
+<div class="step">Is 97 prime? Its square root is under 10, so test primes up to 7: 97 ÷ 2, ÷ 3, ÷ 5, ÷ 7.</div>
+<div class="step">97 ÷ 2 = 48.5, 97 ÷ 3 = 32.33, 97 ÷ 5 = 19.4, 97 ÷ 7 = 13.86 — all leave a remainder, so 97 is prime.</div>
+<div class="step">Now 91: 91 ÷ 7 = 13 exactly, so 91 is composite, equal to 7 × 13.</div>
+<div class="res">The rule: the test stops at the square root, not at the number itself, which is why checking is fast.</div>
+</div>
+
+<h2>The sieve, and the open questions</h2>
+<p>To list every prime below a limit, you do not test numbers one by one. Write them all out, cross out multiples of 2, then of 3, then of 5, up to the square root of the limit. What survives is prime. This is the sieve of Eratosthenes, and modern primality algorithms are its descendants.</p>
+<p>Twin primes are pairs two apart: (11, 13), (17, 19), (41, 43). Two is the smallest possible gap between primes above 2, because any two numbers one apart include an even number. Whether there are infinitely many such pairs is still open, which is a useful reminder that mathematics is not a solved subject.</p>
+<p>Primes also run the internet. <a href="https://www.britannica.com/science/prime-number" rel="noopener" target="_blank">Britannica's entry on prime numbers</a> connects their distribution to modern applications: secure connections rely on the difficulty of factoring a large number into its prime factors. Every time you open a secure site, two large primes are generated, multiplied, and the product sent in the open. The security is not in the product being secret; it is in the factoring being impractical.</p>
+
+<h2>Read next</h2>
+<ul>
+<li><a href="/mozakra/en/">Mozakra</a> — the English index.</li>
+<li><a href="/mozakra/en/cell.html">The cell and its parts</a> — a biology lesson in the same style.</li>
+<li><a href="/mozakra/en/light.html">Light and reflection</a> — the physics counterpart.</li>
+<li><a href="/mozakra/primes.html">الأعداد الأولية</a> — the Arabic version of this lesson.</li>
+<li><a href="/mozakra/all.html">All lessons</a> — the full index.</li>
+</ul>
 <div class="summary"><ol><li>A prime number is greater than 1, and its only factors are 1 and itself. And 1 is not prime.</li><li>It is enough to try the primes up to the square root of the number to decide whether it is prime.</li><li>Prime factorisation writes the number as a product of primes, like <bdi dir="ltr">60 = 2² × 3 × 5</bdi>.</li></ol></div>
 <div class="source mt"><strong>Source:</strong> <a href="https://openstax.org/books/prealgebra-2e/pages/2-5-prime-factorization-and-the-least-common-multiple" rel="noopener" target="_blank">OpenStax Prealgebra 2e · 2.5 Prime Factorization and the Least Common Multiple</a> · The definition of prime and composite, and the unique prime factorisation. Read and checked on 6 December 2026.</div>
 <div class="next"><div><span>This is the first lesson in the curriculum</span></div><div class="to-left"><span>Next lesson</span><br><a href="/mozakra/ratio.html">Ratio and proportion →</a></div></div>
