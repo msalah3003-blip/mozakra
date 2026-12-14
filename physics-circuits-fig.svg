@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 276" width="720" height="276" font-family="Noto Naskh Arabic, Segoe UI, sans-serif">
+<rect width="720" height="276" fill="#f7f9fb"/>
+<text x="700" y="40" text-anchor="end" font-size="18" font-weight="700" fill="#16202b">حسابنا في هذا المقال</text>
+<text x="700" y="68" text-anchor="end" font-size="14" fill="#5b6b7a">ست مسائل في الدوائر الكهربية</text>
+<text x="700" y="108" text-anchor="end" font-size="19" font-weight="600" fill="#1f5f4b" direction="rtl">24 فولت ÷ 8 أوم = 3 أمبير</text>
+<text x="700" y="142" text-anchor="end" font-size="19" font-weight="600" fill="#1f5f4b" direction="rtl">2 + 3 + 5 = 10 أوم، و20 ÷ 10 = 2 أمبير</text>
+<text x="700" y="176" text-anchor="end" font-size="19" font-weight="600" fill="#1f5f4b" direction="rtl">1/4 + 1/12 = 4/12، فالمقاومة المكافئة 3 أوم</text>
+<text x="700" y="210" text-anchor="end" font-size="19" font-weight="600" fill="#1f5f4b" direction="rtl">220² ÷ 60 ≈ 807 أوم</text>
+</svg>
