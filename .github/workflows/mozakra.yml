@@ -1,0 +1,54 @@
+name: indexnow
+
+# Submits the site's pages to IndexNow (Bing, Yandex, Seznam, Naver, Yep).
+# The key file lives at the host root, served by the hub repo, so this repo only
+# posts URLs. Fails loudly on anything other than 200/202, because IndexNow
+# rate-limits with 429 and a silent 429 looks exactly like success.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Post pages to IndexNow
+        run: |
+          set -euo pipefail
+          KEY="5053207077a6c356fce67417163cd449"
+          HOST="msalah3003-blip.github.io"
+          SITE="mozakra"
+          LIMIT=100
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
+            FILES=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- '*.html' | head -n "$LIMIT" || true)
+          else
+            FILES=$(git ls-files '*.html' | head -n "$LIMIT")
+          fi
+          URLS=""
+          for f in $FILES; do
+            case "$f" in
+              index.html) p="" ;;
+              */index.html) p="$(dirname "$f")/" ;;
+              *) p="$f" ;;
+            esac
+            URLS="$URLS\nhttps://$HOST/$SITE/$p"
+          done
+          BODY=$(printf "{\"host\":\"%s\",\"key\":\"%s\",\"keyLocation\":\"https://%s/%s.txt\",\"urlList\":[%s]}" \
+            "$HOST" "$KEY" "$HOST" "$KEY" \
+            "$(printf "%b" "$URLS" | grep -v '^$' | sed 's/.*/"&"/' | paste -sd, -)")
+          echo "submitting $(printf "%b" "$URLS" | grep -vc '^$') URLs"
+          code=$(curl -s -o /tmp/resp.txt -w '%{http_code}' -X POST "https://api.indexnow.org/indexnow" \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$BODY")
+          echo "IndexNow responded $code"
+          if [ "$code" != "200" ] && [ "$code" != "202" ]; then
+            echo "::error::IndexNow rejected the batch with $code"; cat /tmp/resp.txt; exit 1
+          fi
