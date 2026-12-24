@@ -1,0 +1,32 @@
+name: build check
+
+# The lesson pages carry Monetag tags, three JSON-LD blocks and the subscribe
+# sections that the generator did not know about for a while. A build that
+# drifted from the published pages would strip all of that silently on the next
+# run, and nothing would look wrong until the ads stopped paying.
+#
+# So this runs the generator in check mode: it rebuilds every lesson in memory
+# and fails if the result differs from the file on disk. It never writes.
+#
+# It is deliberately NOT a gate on deployment. A red check here means "the
+# generator is behind the pages, fix the generator", and a site that keeps
+# serving is better than a site that goes dark over a template mismatch.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild every lesson and compare with the published file
+        run: python3 build.py --check
